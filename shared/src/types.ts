@@ -87,7 +87,5 @@ export interface GameModule<TState = any, TMove = any, TView = any> {
   destroy(): void;
 }
 
-export type MoveSoundEvent = NonNullable<MoveResult<any>['soundEvent']>;
-
 export const EMOJI_CHAT_LIST = ['👋', '👍', '🔥', '😂', '😮', '🤔', '👏', '🎉', '😅', '🤝', '⚡', '🏆'] as const;
 export type AllowedEmoji = (typeof EMOJI_CHAT_LIST)[number];
