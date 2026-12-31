@@ -108,9 +108,16 @@ export class GameRoom extends Room {
     throw new Error('Telegram initData required');
   }
 
-  onJoin(client: Client, _options: RoomOptions, auth: PlayerInfo): void {
+  onJoin(client: Client, _options: RoomOptions, auth?: PlayerInfo): void {
     const seatIdx = this.seats.length as 0 | 1;
-    const player: PlayerInfo = { ...auth, seat: seatIdx, avatarColor: COLORS[seatIdx] };
+    const base: PlayerInfo = auth ?? {
+      id: `guest_${client.sessionId.slice(0, 6)}`,
+      name: `Mehmon ${seatIdx + 1}`,
+      seat: seatIdx,
+      isBot: false,
+      avatarColor: COLORS[seatIdx],
+    };
+    const player: PlayerInfo = { ...base, seat: seatIdx, avatarColor: COLORS[seatIdx] };
     this.seats.push({
       sessionId: client.sessionId,
       player,
