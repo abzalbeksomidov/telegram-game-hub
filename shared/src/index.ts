@@ -1,6 +1,9 @@
 export * from './types.js';
 export * from './catalog.js';
 export * from './utils/rng.js';
+export { getCheckersLegalMoves } from './games/checkers.js';
+export { computeBowlingScore } from './games/bowling.js';
+export { scoreDart } from './games/darts.js';
 
 import type { GameId, GameModule } from './types.js';
 import { chessGame } from './games/chess.js';

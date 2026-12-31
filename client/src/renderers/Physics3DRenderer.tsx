@@ -55,7 +55,7 @@ export const Physics3DRenderer: React.FC<Props> = ({ gameId, view, onMove }) => 
     scene.add(floor);
 
     // Game-specific 3D stage props
-    let ballGeo = new THREE.SphereGeometry(0.28, 24, 24);
+    let ballGeo: THREE.BufferGeometry = new THREE.SphereGeometry(0.28, 24, 24);
     let ballColor = 0xffffff;
     if (gameId === 'penalty') {
       const postMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 });
