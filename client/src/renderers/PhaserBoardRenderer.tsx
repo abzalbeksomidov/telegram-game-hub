@@ -10,6 +10,10 @@ interface Props {
   onMove: (move: any) => void;
 }
 
+interface BoardScene {
+  draw(): void;
+}
+
 const CHESS_GLYPHS: Record<string, string> = {
   wp: '♙', wn: '♘', wb: '♗', wr: '♖', wq: '♕', wk: '♔',
   bp: '♟', bn: '♞', bb: '♝', br: '♜', bq: '♛', bk: '♚',
@@ -492,7 +496,6 @@ export const PhaserBoardRenderer: React.FC<Props> = ({ gameId, view, onMove }) =
       }
     }
 
-    type BoardScene = BoardSceneImpl;
     const h = gameId === 'connect4' ? 300 : gameId === 'domino' ? 220 : gameId === 'backgammon' ? 300 : 352;
     const game = new Phaser.Game({
       type: Phaser.AUTO,
@@ -504,7 +507,7 @@ export const PhaserBoardRenderer: React.FC<Props> = ({ gameId, view, onMove }) =
       render: { antialias: true },
     });
     game.events.once('ready', () => {
-      sceneRef.current = game.scene.getScene('BoardScene') as BoardScene;
+      sceneRef.current = game.scene.getScene('BoardScene') as unknown as BoardScene;
     });
 
     const onVis = () => {
